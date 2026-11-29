@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dear Hà Lê Phương Vy</title>
+  <title>Dear chị Hà Lê Phương Nghi 💌</title>
+
+  <!-- Thẻ tạo khung xem trước bí mật trên Instagram / Messenger -->
+  <meta property="og:title" content="Có một món quà nhỏ gửi chị 💌">
+  <meta property="og:description" content="Bấm vào đây để mở nha...">
+  <meta property="og:type" content="website">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -46,11 +52,10 @@
       z-index: 5;
     }
 
-    /* Lớp phủ nút bấm mở thiệp - đã tối ưu nhận cảm ứng 100% */
     .tap-hint {
       position: absolute;
       inset: 0;
-      background: rgba(255, 245, 248, 0.92);
+      background: rgba(255, 245, 248, 0.96);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -100,8 +105,8 @@
       position: absolute;
       left: 220px;
       bottom: 165px;
-      width: 30px;
-      height: 20px;
+      width: 32px;
+      height: 32px;
       opacity: 0;
       pointer-events: none;
       z-index: 10;
@@ -191,25 +196,10 @@
 
     @media (max-width: 600px) {
       .card { height: 330px; }
-      .character-group {
-        left: 16px;
-        bottom: 66px;
-        width: 145px;
-      }
-      .flying-heart {
-        left: 135px;
-        bottom: 120px;
-      }
-      .photo-box {
-        right: 18px;
-        top: 46px;
-        width: 178px;
-        height: 178px;
-      }
-      .love-text {
-        font-size: 24px;
-        bottom: 20px;
-      }
+      .character-group { left: 16px; bottom: 66px; width: 145px; }
+      .flying-heart { left: 135px; bottom: 120px; }
+      .photo-box { right: 18px; top: 46px; width: 178px; height: 178px; }
+      .love-text { font-size: 24px; bottom: 20px; }
       .sticker { font-size: 21px; }
       .st-dog { font-size: 24px; }
     }
@@ -226,7 +216,6 @@
   <audio id="bgMusic" src="heather.mp3" loop preload="auto"></audio>
 
   <div class="card" id="card">
-    <!-- Nút bấm mở trực tiếp -->
     <div class="tap-hint" id="tapHint" onclick="startShow()">
       <button type="button" class="open-btn" onclick="startShow()">Chạm vào thiệp để mở 💌</button>
     </div>
@@ -249,7 +238,7 @@
         <path d="M122 132 L166 120 L174 117" fill="none" stroke="#222" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M162 121 L170 129" fill="none" stroke="#222" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M188 108 C188 102, 179 102, 179 109 C179 116, 188 122, 188 122 C188 122, 197 116, 197 109 C197 102, 188 102, 188 108 Z" fill="#e63946"/>
-        <text x="198" y="130" font-size="14" font-weight="bold" fill="#222" font-family="Comic Sans MS, cursive">biuuuuuu</text>
+        <text x="198" y="130" font-size="14" font-weight="bold" fill="#222" font-family="Comic Sans MS, cursive">biuuuu</text>
         <g transform="translate(148, 128)">
           <path d="M36 36 Q48 26 44 16" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
           <path d="M8 42 C8 22, 36 22, 36 42 Z" fill="#fff" stroke="#222" stroke-width="3"/>
@@ -272,10 +261,11 @@
       <div class="sticker st-dog" id="st2">🐶</div>
       <div class="sticker st-flower" id="st3">🌼</div>
       <div class="sticker st-cake" id="st4">🍰</div>
-      <img src="anh.png" alt="Ảnh của cậu">
+      <!-- Không gắn sẵn src để Instagram không quét trộm ảnh làm thumbnail -->
+      <img id="secretPhoto" alt="Ảnh của chị">
     </div>
 
-    <div class="love-text" id="loveText">Chúc chị có một giấc ngủ thật ngon, thoải mái, và mơ thật đẹp nhée!!!</div>
+    <div class="love-text" id="loveText">Chúc chị có 1 giấc ngủ thật ngon, mơ thật đẹp và sáng mai thức dậy sẽ vui nháa</div>
   </div>
 
   <script>
@@ -284,6 +274,9 @@
     function startShow() {
       if (started) return;
       started = true;
+
+      // Chỉ nạp ảnh khi người dùng thực sự bấm mở thiệp
+      document.getElementById('secretPhoto').src = 'anh.png';
 
       const character = document.getElementById('character');
       const flyingHeart = document.getElementById('flyingHeart');
@@ -298,18 +291,15 @@
         document.getElementById('st4')
       ];
 
-      // Ẩn nút mở ngay lập tức
       tapHint.classList.add('hide');
 
-      // Phát nhạc an toàn (không làm lỗi hiệu ứng nếu chưa có file mp3)
       try {
         if (bgMusic.duration && bgMusic.duration > 60) {
-          bgMusic.currentTime = 52;
+          bgMusic.currentTime = 66;
         }
         bgMusic.play().catch(function() {});
       } catch (e) {}
 
-      // Chạy chuỗi hiệu ứng
       character.classList.add('animate');
 
       setTimeout(function() {
