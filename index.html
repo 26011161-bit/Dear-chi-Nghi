@@ -43,7 +43,7 @@
       background-size: 22px 22px;
       width: 92%;
       max-width: 650px;
-      height: 410px;
+      height: 470px;
       border-radius: 30px;
       border: 4px solid #ffffff;
       position: relative;
@@ -88,7 +88,7 @@
     .character-group {
       position: absolute;
       left: 48px;
-      bottom: 78px;
+      bottom: 135px;
       width: 220px;
       opacity: 0;
       transform: translateX(-30px);
@@ -104,7 +104,7 @@
     .flying-heart {
       position: absolute;
       left: 220px;
-      bottom: 165px;
+      bottom: 220px;
       width: 32px;
       height: 32px;
       opacity: 0;
@@ -123,9 +123,9 @@
     .photo-box {
       position: absolute;
       right: 52px;
-      top: 44px;
+      top: 32px;
       width: 265px;
-      height: 265px;
+      height: 250px;
       border-radius: 24px;
       padding: 7px;
       background: linear-gradient(135deg, #ff758f, #ffb3c1);
@@ -180,7 +180,7 @@
       bottom: 24px;
       width: 100%;
       text-align: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: #d62849;
       letter-spacing: 1px;
@@ -188,6 +188,8 @@
       opacity: 0;
       transform: translateY(15px);
       transition: all 0.8s ease;
+      padding: 0 24px;
+      line-height: 1.4;
     }
     .love-text.show {
       opacity: 1;
@@ -195,9 +197,9 @@
     }
 
     @media (max-width: 600px) {
-      .card { height: 330px; }
-      .character-group { left: 16px; bottom: 66px; width: 145px; }
-      .flying-heart { left: 135px; bottom: 120px; }
+      .card { height: 390px; }
+      .character-group { left: 16px; bottom: 115px; width: 145px; }
+      .flying-heart { left: 135px; bottom: 170px; }
       .photo-box { right: 18px; top: 46px; width: 178px; height: 178px; }
       .love-text { font-size: 24px; bottom: 20px; }
       .sticker { font-size: 21px; }
@@ -265,7 +267,7 @@
       <img id="secretPhoto" alt="Ảnh của chị">
     </div>
 
-    <div class="love-text" id="loveText">Chúc chị có 1 giấc ngủ thật ngon, mơ thật đẹp và sáng mai thức dậy sẽ vui nháa</div>
+    <div class="love-text" id="loveText">Chúc chị có 1 giấc ngủ thật ngon, mơ thật đẹp và sáng mai thức dậy sẽ vui nháa </div>
   </div>
 
   <script>
